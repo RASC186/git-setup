@@ -7,13 +7,13 @@ set_git_user() {
 	git config --global user.email "${email}"
 }
 
-echo "Installing Git..."
+echo -e "\n\033[32mInstalling Git...\033[0m\n"
 
 sudo apt update
 sudo apt upgrade
 sudo apt install git
 
-echo "Setting Git Global User..."
+echo -e "\n\033[32mSetting Git Global User...\033[0m\n"
 
 name=$(git config --global user.name)
 email=$(git config --global user.name)
@@ -39,16 +39,16 @@ else
   done
 fi
 
-echo "Creating the SSH key..."
+echo -e "\n\033[32mCreating the SSH key...\033[0m\n"
 
 ssh-keygen -t ecdsa -b 384 -C "${email}"
 
 if ssh-agent -s | grep -q 'Agent pid *'; then
 	ssh-add ~/.ssh/id_ecdsa
 else
-  echo "Failed to start the ssh-agent!"
+  echo "\033[31mFailed to start the ssh-agent!\033[0m\n"
   exit
 fi
 
-echo "Copy the SSH public key bellow an add it to your Git provider."
+echo -e "\n\033[33mCopy to your Git provider the SSH key bellow:\033[0m\n"
 cat ~/.ssh/id_ecdsa.pub
